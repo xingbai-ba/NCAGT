@@ -1,0 +1,237 @@
+{
+  "id": "todo",
+  "name": "待办清单 · 协作示例",
+  "nodes": [
+    {
+      "id": "command",
+      "role": "command",
+      "name": "指挥",
+      "agentId": "local",
+      "position": {
+        "x": 0,
+        "y": 217
+      },
+      "task": "",
+      "prompt": "",
+      "context": "",
+      "timeout": 300,
+      "retries": 1,
+      "tools": [
+        "read"
+      ],
+      "timeoutVersion": 2
+    },
+    {
+      "id": "architecture",
+      "role": "architecture",
+      "name": "架构设计",
+      "agentId": "local",
+      "position": {
+        "x": 276,
+        "y": 217
+      },
+      "task": "",
+      "prompt": "",
+      "context": "",
+      "timeout": 900,
+      "timeoutVersion": 2,
+      "retries": 1,
+      "tools": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "id": "front",
+      "role": "front",
+      "name": "前端",
+      "agentId": "local",
+      "position": {
+        "x": 552,
+        "y": 0
+      },
+      "task": "",
+      "prompt": "",
+      "context": "",
+      "timeout": 900,
+      "retries": 1,
+      "tools": [
+        "read",
+        "write"
+      ],
+      "timeoutVersion": 2
+    },
+    {
+      "id": "back",
+      "role": "back",
+      "name": "后端",
+      "agentId": "local",
+      "position": {
+        "x": 552,
+        "y": 217
+      },
+      "task": "",
+      "prompt": "",
+      "context": "",
+      "timeout": 900,
+      "retries": 1,
+      "tools": [
+        "read",
+        "write"
+      ],
+      "timeoutVersion": 2
+    },
+    {
+      "id": "code",
+      "role": "code",
+      "name": "通用编码",
+      "agentId": "local",
+      "position": {
+        "x": 552,
+        "y": 434
+      },
+      "task": "",
+      "prompt": "",
+      "context": "",
+      "timeout": 900,
+      "timeoutVersion": 2,
+      "retries": 1,
+      "tools": [
+        "read",
+        "write"
+      ]
+    },
+    {
+      "id": "merge",
+      "role": "merge",
+      "name": "代码整合",
+      "agentId": "local",
+      "position": {
+        "x": 828,
+        "y": 217
+      },
+      "task": "",
+      "prompt": "",
+      "context": "",
+      "timeout": 900,
+      "retries": 1,
+      "tools": [
+        "read",
+        "write"
+      ],
+      "timeoutVersion": 2
+    },
+    {
+      "id": "test",
+      "role": "test",
+      "name": "测试",
+      "agentId": "local",
+      "position": {
+        "x": 1104,
+        "y": 217
+      },
+      "task": "",
+      "prompt": "",
+      "context": "",
+      "timeout": 600,
+      "retries": 1,
+      "tools": [
+        "read",
+        "check"
+      ],
+      "timeoutVersion": 2
+    },
+    {
+      "id": "review",
+      "role": "review",
+      "name": "验收",
+      "agentId": "local",
+      "position": {
+        "x": 1380,
+        "y": 217
+      },
+      "task": "",
+      "prompt": "",
+      "context": "",
+      "timeout": 600,
+      "retries": 1,
+      "tools": [
+        "read"
+      ],
+      "timeoutVersion": 2
+    },
+    {
+      "id": "pack",
+      "role": "pack",
+      "name": "文件整理",
+      "agentId": "local",
+      "position": {
+        "x": 1656,
+        "y": 217
+      },
+      "task": "",
+      "prompt": "",
+      "context": "",
+      "timeout": 300,
+      "retries": 1,
+      "tools": [
+        "read",
+        "write"
+      ],
+      "timeoutVersion": 2
+    }
+  ],
+  "edges": [
+    {
+      "source": "command",
+      "target": "architecture"
+    },
+    {
+      "source": "architecture",
+      "target": "front"
+    },
+    {
+      "source": "architecture",
+      "target": "back"
+    },
+    {
+      "source": "front",
+      "target": "merge"
+    },
+    {
+      "source": "back",
+      "target": "merge"
+    },
+    {
+      "source": "merge",
+      "target": "test"
+    },
+    {
+      "source": "test",
+      "target": "review"
+    },
+    {
+      "source": "review",
+      "target": "pack"
+    },
+    {
+      "source": "review",
+      "target": "command"
+    },
+    {
+      "source": "architecture",
+      "target": "code"
+    },
+    {
+      "source": "code",
+      "target": "merge"
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "limit": 3,
+  "demo": "once"
+}
